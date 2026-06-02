@@ -1,0 +1,38 @@
+# Senior Developer AI Coding Guidelines
+
+You must strictly adhere to these rules when modifying or generating code for this project.
+
+## Core Software Engineering Principles
+1. **SOLID Principles**:
+   - **Single Responsibility Principle (SRP)**: Each class/function/module must have exactly one reason to change. Tightly focused files are preferred over massive files.
+   - **Open/Closed Principle (OCP)**: Code should be open for extension but closed for modification. Use interfaces, abstract classes, or Strategy patterns for behavioral variations.
+2. **DRY (Don't Repeat Yourself)**: Extract common logic into reusable utility modules, custom hooks, or helper classes.
+3. **KISS (Keep It Simple, Stupid)**: Write clear, readable, and self-documenting code. Avoid over-engineering.
+4. **Separation of Concerns (SoC)**: Separate business logic, network communication, DOM/HTML extraction, data visualization, and UI presentation layer.
+
+## NestJS (Backend) Guidelines
+1. **Dependency Injection**: Always utilize NestJS Dependency Injection (`@Injectable()`, `@Inject()`) rather than direct instantiation of services, unless it is a stateless utility.
+2. **Strategy Pattern for Providers**: If there are multiple ways to perform an action (e.g., scraping different e-commerce sites like Shopee, Tiki, Lazada), define an interface and create distinct strategy implementations.
+3. **Error Handling & Resilience**:
+   - Never suppress errors silently with general `catch(e) {}` unless intentionally logged and handled.
+   - Use NestJS built-in Exceptions (`BadRequestException`, `NotFoundException`, `InternalServerErrorException`) for control flow in Controllers.
+4. **Strong Typing**: Avoid `any` at all costs. Declare precise interfaces and types for API requests, responses, and internal data structures.
+5. **No Heavy Puppeteer in Core Services**: Avoid running headless browser Puppeteer instances synchronously inside primary controllers unless absolutely unavoidable. Prefer lighter API-based HTTP clients or message queues for asynchronous background tasks.
+
+## React & Next.js (Frontend) Guidelines
+1. **Component Decomposition**:
+   - Do not write pages with massive inline DOM nodes and multiple responsibilities.
+   - Break down pages into domain-specific sub-components under `src/components/...` (e.g., `HeroSection`, `ProductCard`, `TrendingDeals`).
+   - Distinguish between **Presentational (Dumb)** components (pure UI, no state, easy to test) and **Container (Smart)** components (handling fetching, routing, hooks).
+2. **State Management**:
+   - Keep state local where possible.
+   - Use custom React hooks to isolate state logic if it gets complex.
+3. **Consistent Styling & Tailwind**:
+   - Use the `cn` utility (`clsx` + `tailwind-merge`) for conditional class joining and resolving conflicts.
+   - Maintain uniform theme colors using standard CSS variables or tailwind config colors. No random ad-hoc colors.
+4. **Image Handling**: Use the Next.js `<Image />` component with correct `width`, `height`, and `alt` properties instead of standard `<img>` tags.
+5. **No Hardcoded Mock Data in UI**: Store static configs, menus, or mock lists in a separate `/src/mocks/` or `/src/config/` directory.
+
+## Linting & Formatting
+- Code must be formatted using Prettier and linted via ESLint.
+- Always run `npm run lint` and `npm run build` after editing to ensure there are no TypeScript or compilation errors.

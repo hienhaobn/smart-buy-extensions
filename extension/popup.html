@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background-color: #0b0c14;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-hidden: true;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: #8b5cf6;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #10b981;
+    }
+    .badge {
+      font-size: 9px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #a78bfa;
+      padding: 2px 6px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .tagline {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: #8b5cf6;
+    }
+    button {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #6d28d9;
+    }
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.06);
+      margin: 16px 0;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      color: #fff;
+    }
+    .instructions {
+      font-size: 10px;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px dashed rgba(255, 255, 255, 0.06);
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🏷️ Rẻ<span>Châu?</span></div>
+    <div class="badge">V3 Extension</div>
+  </div>
+
+  <div class="tagline">
+    Tra cứu lịch sử giá thực và so sánh nhanh trên Shopee, Tiki, Lazada, Amazon.
+  </div>
+
+  <form id="search-form" class="search-box">
+    <input type="text" id="search-input" placeholder="Dán link sản phẩm hoặc tên cần tìm..." required>
+    <button type="submit">Tìm</button>
+  </form>
+
+  <div class="instructions">
+    💡 <strong>Mẹo:</strong> Bạn cũng có thể bôi đen (highlight) bất kỳ giá tiền nào trên trang web đang xem, nút <strong>🏷️ RẻChưa?</strong> sẽ hiện ra để xem kết quả nhanh.
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="footer-links">
+    <a href="#" id="go-dashboard">📊 Dashboard báo giá của tôi</a>
+    <a href="#" id="go-home">🌐 Trang chủ Web</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

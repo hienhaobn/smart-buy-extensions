@@ -1,0 +1,31 @@
+{
+  "name": "RẻChưa? - Công cụ theo dõi & so sánh lịch sử giá",
+  "short_name": "RẻChưa?",
+  "description": "Giải pháp thông minh kiểm tra lịch sử giá và so sánh giá Shopee, Tiki, Lazada, Amazon tức thì.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0c14",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

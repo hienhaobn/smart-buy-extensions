@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "RẻChưa? - So sánh & Lịch sử giá TMĐT",
+  "version": "1.0.0",
+  "description": "Highlight giá tiền bất kỳ trên web để tra cứu lịch sử và so sánh giá liên sàn tức thì.",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    },
+    {
+      "matches": ["*://shopee.vn/*", "*://*.shopee.vn/*"],
+      "js": ["intercept_shopee.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://shopee.vn/*", "*://*.shopee.vn/*"],
+      "js": ["content_shopee.js"],
+      "all_frames": true
+    },
+    {
+      "matches": ["http://localhost:3000/*", "http://127.0.0.1:3000/*"],
+      "js": ["content_localhost.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
